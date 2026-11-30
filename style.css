@@ -384,6 +384,59 @@ h1,h2,h3,.headline,.section-heading h2,.contact-section h2,.resources-page-hero 
   border-radius:1px;
   box-shadow:0 0 9px color-mix(in srgb,var(--purple) 42%,transparent);
 }
+.resources-page .resource-card:has(.resource-magnetic-art),
+body:not(.resources-page) .resource-card:has(.resource-magnetic-art){
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(72px,8vw,130px);
+  grid-template-rows:auto 1fr auto;
+  isolation:isolate;
+  overflow:hidden;
+  column-gap:12px;
+  row-gap:8px;
+  min-height:0;
+  padding:clamp(12px,1.3vw,20px);
+}
+.resource-card:has(.resource-magnetic-art) .resource-copy{display:contents!important}
+.resource-card:has(.resource-magnetic-art) .resource-copy>*{position:relative;z-index:1}
+.resource-card:has(.resource-magnetic-art) .resource-copy h3{
+  grid-area:1 / 1 / 2 / -1;
+  min-height:0!important;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+.resource-card:has(.resource-magnetic-art) .resource-copy p{
+  grid-area:2 / 1;
+  align-self:center;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+.resource-card:has(.resource-magnetic-art) .resource-copy .text-link{
+  grid-area:3 / 1 / 4 / -1;
+  justify-self:start;
+  margin:0;
+}
+.resource-card .resource-dot-art.resource-magnetic-art{
+  display:grid!important;
+  grid-template:1fr / minmax(0,1fr)!important;
+  grid-area:2 / 2;
+  align-self:center;
+  place-items:center;
+  gap:0!important;
+  width:100%;
+  height:auto;
+  min-height:0;
+  padding:0;
+  aspect-ratio:1;
+  overflow:visible;
+  pointer-events:none;
+}
+.resource-magnetic-art svg{
+  display:block;
+  overflow:visible;
+  width:100%;
+  height:auto;
+  fill:var(--purple);
+}
 .staff-note{
   position:absolute;
   top:14px;
